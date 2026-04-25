@@ -1,0 +1,33 @@
+syntax = "proto3";
+package bench;
+
+// Tiny: ~8 bytes logical data
+message TinyMessage {
+    uint32 msg_type  = 1;   // proto3 has no uint8; smallest is uint32
+    uint32 sender_id = 2;
+    uint32 sequence  = 3;
+    uint32 flags     = 4;
+}
+
+// Medium: ~26 bytes logical data
+message MediumMessage {
+    uint32 msg_type   = 1;
+    uint32 sender_id  = 2;
+    uint32 timestamp  = 3;
+    float  pos_x      = 4;
+    float  pos_y      = 5;
+    float  pos_z      = 6;
+    uint32 heading    = 7;
+    uint32 status     = 8;
+    uint32 session_id = 9;
+}
+
+// Complex: variable-length
+message ComplexMessage {
+    uint32 msg_type   = 1;
+    uint32 sender_id  = 2;
+    uint32 timestamp  = 3;
+    uint32 priority   = 4;
+    string payload    = 5;
+    bytes  metadata   = 6;
+}

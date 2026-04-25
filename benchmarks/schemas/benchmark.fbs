@@ -1,0 +1,34 @@
+namespace bench.fbs;
+
+// Tiny: ~8 bytes logical data
+table TinyMessage {
+    msg_type:uint8;
+    sender_id:uint16;
+    sequence:uint32;
+    flags:uint8;
+}
+
+// Medium: ~26 bytes logical data
+table MediumMessage {
+    msg_type:uint8;
+    sender_id:uint16;
+    timestamp:uint32;
+    pos_x:float;
+    pos_y:float;
+    pos_z:float;
+    heading:uint16;
+    status:uint8;
+    session_id:uint32;
+}
+
+// Complex: variable-length
+table ComplexMessage {
+    msg_type:uint8;
+    sender_id:uint16;
+    timestamp:uint32;
+    priority:uint8;
+    payload:string;
+    metadata:[uint8];
+}
+
+root_type TinyMessage;
